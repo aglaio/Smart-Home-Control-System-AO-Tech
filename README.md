@@ -40,28 +40,25 @@ Desenvolver um sistema completo de automação residencial utilizando a placa de
 
 ## Detalhamento dos Blocos Funcionais
 
-* **Bloco de Entradas e Sensores:**
-* **DHT11 (`GPIO 15`):** Realiza a leitura digital de temperatura e umidade relativa do ar.
-* **LDR (`GPIO 1` / `ADC1_CH0`):** Fornece a leitura analógica convertida em porcentagem de luminosidade ambiente (média de 8 amostras).
-* **Botões Físicos (`SW1` a `SW6` + `BOOT`):** Permitem controle manual local da iluminação (`SW1–SW4`), simulação de presença (`SW5`), alternância entre modos `[AUT]` e `[MAN]` (`SW6`) e reset de Wi-Fi/fábrica (`BOOT`).
-
+* **Detecção de Presença / Movimento (`Presenca`):**
+  * **HT11 (`GPIO 15`):** Realiza a leitura digital de temperatura e umidade relativa do ar.
+  * **LDR (`GPIO 1` / `ADC1_CH0`):** Fornece a leitura analógica convertida em porcentagem de luminosidade ambiente (média de 8 amostras).
+  * **Botões Físicos (`SW1` a `SW6` + `BOOT`):** Permitem controle manual local da iluminação (`SW1–SW4`), simulação de presença (`SW5`), alternância entre modos `[AUT]` e `[MAN]` (`SW6`) e reset de Wi-Fi/fábrica (`BOOT`).
 
 * **Unidade Central de Processamento (`ESP32-S2`):**
-* **`board_peripherals`:** Camada de abstração de hardware responsável pelo ADC1, saídas digitais e canais PWM (LEDC) de 5 kHz para o LED RGB e 2,5 kHz para o buzzer.
-* **`oled_display`:** Gerencia o barramento I2C a 400 kHz e formata as 8 páginas do display OLED SSD1306 (`128x64`).
-* **`app_driver.c`:** Executa a tarefa periódica FreeRTOS (a cada 1 segundo) com as regras de automação térmica (`> 27 °C` / `< 27 °C`), alerta de escurecimento (`LDR < 5%`) e automação por presença.
-* **`app_main.c`:** Inicializa NVS e Wi-Fi, cria o nó `"Casa Inteligente LAB01"` e sincroniza os 6 dispositivos virtuais (`Luz Sala`, `Temperatura`, `Umidade`, `Luminosidade`, `Ar-Condicionado` e `Presenca`) com a nuvem.
-
+  * **`board_peripherals`:** Camada de abstração de hardware responsável pelo ADC1, saídas digitais e canais PWM (LEDC) de 5 kHz para o LED RGB e 2,5 kHz para o buzzer.
+  * **`oled_display`:** Gerencia o barramento I2C a 400 kHz e formata as 8 páginas do display OLED SSD1306 (`128x64`).
+  * **`app_driver.c`:** Executa a tarefa periódica FreeRTOS (a cada 1 segundo) com as regras de automação térmica (`> 27 °C` / `< 27 °C`), alerta de escurecimento (`LDR < 5%`) e automação por presença.
+  * **`app_main.c`:** Inicializa NVS e Wi-Fi, cria o nó `"Casa Inteligente LAB01"` e sincroniza os 6 dispositivos virtuais (`Luz Sala`, `Temperatura`, `Umidade`, `Luminosidade`, `Ar-Condicionado` e `Presenca`) com a nuvem.
 
 * **Bloco de Saídas e Atuadores:**
-* **LED RGB (`GPIO 12, 13, 14`):** Simula a iluminação principal com controle de estado, brilho e cor no espaço HSV convertido para PWM.
-* **LEDs Indicadores (`GPIO 33` e `GPIO 21`):** Sinalizam visualmente temperatura elevada (`> 27 °C`, Laranja) ou adequada (`< 27 °C`, Azul).
-* **Buzzer Passivo (`GPIO 17`):** Emite 5 bipes de alerta quando a luminosidade cai abaixo de 5% e confirmação sonora ao alternar o modo automático.
-* **Display OLED (`GPIO 8` e `GPIO 9`):** Exibe localmente o modo de operação, sensores e estado dos atuadores.
-
+  * **LED RGB (`GPIO 12, 13, 14`):** Simula a iluminação principal com controle de estado, brilho e cor no espaço HSV convertido para PWM.
+  * **LEDs Indicadores (`GPIO 33` e `GPIO 21`):** Sinalizam visualmente temperatura elevada (`> 27 °C`, Laranja) ou adequada (`< 27 °C`, Azul).
+  * **Buzzer Passivo (`GPIO 17`):** Emite 5 bipes de alerta quando a luminosidade cai abaixo de 5% e confirmação sonora ao alternar o modo automático.
+  * **Display OLED (`GPIO 8` e `GPIO 9`):** Exibe localmente o modo de operação, sensores e estado dos atuadores.
 
 * **Camada de Nuvem e Controle Remoto:**
-* **ESP RainMaker Cloud:** Intermedia a comunicação segura via Wi-Fi/TLS entre o ESP32-S2, o aplicativo móvel, os agendamentos horários (*Schedules*), atualizações OTA e os assistentes de voz (Amazon Alexa e Google Assistant).
+  * **ESP RainMaker Cloud:** Intermedia a comunicação segura via Wi-Fi/TLS entre o ESP32-S2, o aplicativo móvel, os agendamentos horários (*Schedules*), atualizações OTA e os assistentes de voz (Amazon Alexa e Google Assistant).
 
 ---
 
