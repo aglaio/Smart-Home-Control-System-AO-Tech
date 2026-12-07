@@ -62,52 +62,12 @@ Desenvolver um sistema completo de automação residencial utilizando a placa de
 
 ---
 
-## 🔄 Fluxograma de Funcionamento e Automação
-
-```mermaid
-flowchart TD
-    START([Início / Boot ESP32-S2]) --> INIT_NVS["Inicializar NVS, Wi-Fi e Nó RainMaker"]
-    INIT_NVS --> INIT_HW["Inicializar Periféricos (PWM, ADC, I2C OLED, Botões)"]
-    INIT_HW --> LOOP_START(["Loop Tarefa Ambiental (a cada 1 segundo)"])
-
-    LOOP_START --> READ_LDR["Ler Luminosidade LDR (GPIO 1 - Média 8 amostras)"]
-    READ_LDR --> CHK_LDR{"Luminosidade < 5%?"}
-
-    CHK_LDR -- "Sim (1ª transição)" --> ACT_DARK["Ligar LED RGB 100% Branco (255,255,255)<br/>Emitir 5 bipes de 200 ms + Alerta Push"]
-    CHK_LDR -- "Não (> 8%)" --> RESET_LDR["Rearmar gatilho de baixa luminosidade"]
-    ACT_DARK --> READ_DHT
-    RESET_LDR --> READ_DHT
-
-    READ_DHT["Ler Temperatura e Umidade (DHT11 - GPIO 15)"] --> CHK_TEMP{"Temperatura > 27 °C?"}
-
-    CHK_TEMP -- "Sim (> 27 °C)" --> HOT_ON["Ligar LED Laranja (IO33) / Apagar LED Azul (IO21)"]
-    HOT_ON --> CHK_AUTO_HOT{"Modo Auto [AUT] ativo?"}
-    CHK_AUTO_HOT -- "Sim" --> AC_ON["Ligar Ar-Condicionado Virtual + Alerta"]
-    CHK_AUTO_HOT -- "Não" --> UPDATE_UI
-
-    CHK_TEMP -- "Não (< 27 °C)" --> COLD_ON["Ligar LED Azul (IO21) / Apagar LED Laranja (IO33)"]
-    COLD_ON --> CHK_AUTO_COLD{"Modo Auto [AUT] ativo?"}
-    CHK_AUTO_COLD -- "Sim" --> AC_OFF["Desligar Ar-Condicionado Virtual"]
-    CHK_AUTO_COLD -- "Não" --> UPDATE_UI
-
-    AC_ON --> UPDATE_UI
-    AC_OFF --> UPDATE_UI
-
-    UPDATE_UI["Atualizar Display OLED (128x64) e Nuvem RainMaker"] --> DELAY["Aguardar 1000 ms (vTaskDelay)"]
-    DELAY --> LOOP_START
-
-```
-
----
-
 ## 🛠️ Instruções de Instalação e Configuração
 
 ### 1. Configuração do Ambiente de Desenvolvimento (ESP-IDF + ESP RainMaker)
 
 1. **Instalar o ESP-IDF (v5.0 ou superior):**
 * Instale o toolchain oficial da Espressif através do [ESP-IDF Installer](https://dl.espressif.com/dl/esp-idf/) ou da extensão **Espressif IDF** no Visual Studio Code.
-
-
 
 
 2. **Configurar o SDK do ESP RainMaker:**
