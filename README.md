@@ -36,9 +36,9 @@ Desenvolver um sistema completo de automação residencial utilizando a placa de
 
 ![image_URL](https://github.com/aglaio/Smart-Home-Control-System-AO-Tech/blob/main/Diagrama%20de%20Blocos%20Projeto_IoT.jpeg?raw=true)
 
-```
+---
 
-### Detalhamento dos Blocos Funcionais
+## Detalhamento dos Blocos Funcionais
 
 * **Bloco de Entradas e Sensores:**
 * **DHT11 (`GPIO 15`):** Realiza a leitura digital de temperatura e umidade relativa do ar.
@@ -62,10 +62,6 @@ Desenvolver um sistema completo de automação residencial utilizando a placa de
 
 * **Camada de Nuvem e Controle Remoto:**
 * **ESP RainMaker Cloud:** Intermedia a comunicação segura via Wi-Fi/TLS entre o ESP32-S2, o aplicativo móvel, os agendamentos horários (*Schedules*), atualizações OTA e os assistentes de voz (Amazon Alexa e Google Assistant).
-
-
-
-
 
 ---
 
