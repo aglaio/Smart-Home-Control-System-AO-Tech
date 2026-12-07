@@ -34,48 +34,7 @@ Desenvolver um sistema completo de automação residencial utilizando a placa de
 
 ## 🏗️ Arquitetura do Sistema (Diagrama de Blocos)
 
-```mermaid
-flowchart TB
-    subgraph CLOUD["☁️ Camada de Nuvem e Controle Remoto"]
-        APP["📱 App ESP RainMaker<br/>(Android / iOS)"]
-        VOICE["🗣️ Assistentes de Voz<br/>(Amazon Alexa / Google Assistant)"]
-        RMAKER["🌐 ESP RainMaker Cloud<br/>(MQTT / TLS / OTA / Schedules / Insights)"]
-        APP <--> RMAKER
-        VOICE <--> RMAKER
-    end
-
-    subgraph MCU["🧠 Franzininho WiFi LAB01 (ESP32-S2)"]
-        MAIN["app_main.c<br/>(Nó RainMaker & 6 Dispositivos Virtuais)"]
-        DRIVER["app_driver.c<br/>(Regras de Automação & Tarefa FreeRTOS 1s)"]
-        PERIPH["board_peripherals<br/>(Driver PWM LEDC, ADC1 & GPIOs)"]
-        OLED_DRV["oled_display<br/>(Driver I2C0 & Renderização SSD1306)"]
-
-        MAIN <--> DRIVER
-        DRIVER --> PERIPH
-        DRIVER --> OLED_DRV
-    end
-
-    subgraph SENSORS["📡 Bloco de Entradas e Sensores"]
-        DHT["🌡️ Sensor DHT11<br/>(GPIO 15 - Temp / Umidade)"]
-        LDR["☀️ Sensor LDR<br/>(GPIO 1 / ADC1_CH0)"]
-        BTNS["🔘 Botões SW1..SW6 + BOOT<br/>(GPIO 7, 5, 6, 4, 3, 2, 0)"]
-    end
-
-    subgraph ACTUATORS["💡 Bloco de Saídas e Atuadores"]
-        RGB["🌈 LED RGB Discreto<br/>(PWM 5 kHz: IO12=B, IO13=G, IO14=R)"]
-        LEDS["🚦 LEDs Indicadores Térmicos<br/>(IO33=Laranja >27°C | IO21=Azul <27°C)"]
-        BUZ["🔊 Buzzer Passivo<br/>(PWM 2.5 kHz - GPIO 17)"]
-        OLED["🖥️ Display OLED SSD1306<br/>(I2C 400 kHz: IO8=SDA, IO9=SCL)"]
-    end
-
-    RMAKER <-->|"Wi-Fi 2.4 GHz / MQTT"| MAIN
-    DHT -->|"One-Wire"| DRIVER
-    LDR -->|"Sinal Analógico (0–3.3 V)"| PERIPH
-    BTNS -->|"Interrupção / Pull-Up"| DRIVER
-    PERIPH -->|"Sinais PWM"| RGB
-    PERIPH -->|"Nível Lógico GPIO"| LEDS
-    PERIPH -->|"Onda Quadrada"| BUZ
-    OLED_DRV -->|"Barramento I2C"| OLED
+![image_URL](https://github.com/aglaio/Smart-Home-Control-System-AO-Tech/blob/main/Diagrama%20de%20Blocos%20Projeto_IoT.jpeg?raw=true)
 
 ```
 
