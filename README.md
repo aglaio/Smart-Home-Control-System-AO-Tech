@@ -1,4 +1,4 @@
-# Sistema de Controle de Casa Inteligente com ESP-RainMaker
+# Sistema de Controle de Casa Inteligente com ESP-RainMaker: AO Tech
 
 [![Licença](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Hardware](https://img.shields.io/badge/Hardware-Franzininho%20WiFi%20LAB01%20(ESP32--S2)-green.svg)](https://franzininho.com.br/)
