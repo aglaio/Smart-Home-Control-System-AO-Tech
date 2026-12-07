@@ -1,4 +1,3 @@
-```markdown
 # Sistema de Controle de Casa Inteligente com ESP-RainMaker
 
 [![Licença](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
